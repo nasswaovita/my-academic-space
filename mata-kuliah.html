@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Mata Kuliah | Akademik Nasswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="course-page" style="margin: 0 auto;">
+        <a class="back-link" href="index.html">← Kembali ke Beranda</a>
+
+        <div id="deadline-notify-box"></div>
+
+        <header class="course-hero">
+            <span class="course-label">Ruang Kelas &amp; Arsip Mata Kuliah</span>
+            <h1 id="course-title">Memuat Mata Kuliah...</h1>
+            <p>
+                Seluruh tugas aktif, arsip tugas yang sudah dikumpulkan, materi perkuliahan, project system, dan catatanmu tersusun rapi di sini.
+            </p>
+
+            <div class="course-info-grid">
+                <div class="info-box"><small>📅 Hari</small><strong id="course-day">-</strong></div>
+                <div class="info-box"><small>⏰ Waktu</small><strong id="course-time">-</strong></div>
+                <div class="info-box"><small>📍 Lokasi</small><strong>Gedung Machdor</strong></div>
+                <div class="info-box"><small>🚪 Ruangan</small><strong id="course-room">-</strong></div>
+            </div>
+        </header>
+
+        <!-- BAGIAN 1: TUGAS AKTIF & ARSIP TUGAS TERKUMPUL -->
+        <section class="course-section" id="tugas">
+            <div style="margin-bottom: 14px;">
+                <h2 style="margin-bottom:4px;">📝 Daftar Tugas &amp; Arsip Pengumpulan</h2>
+                <p class="section-description" style="margin-bottom:0;">
+                    Catat tugas baru di bawah ini, atau klik <strong>📎 Upload File</strong> pada tugas aktif untuk mengumpulkan berkas dan menandainya selesai ✓.
+                </p>
+            </div>
+
+            <form id="course-task-form" class="submit-box">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ct-judul">Nama Tugas</label>
+                        <input type="text" id="ct-judul" class="form-control" placeholder="Contoh: Laporan Praktikum 3 / Tugas Kelompok" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ct-deadline">Deadline Tugas</label>
+                        <input type="date" id="ct-deadline" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ct-link">Tautan Soal / Referensi (Opsional)</label>
+                        <input type="url" id="ct-link" class="form-control" placeholder="https://drive.google.com/...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ct-catatan">Keterangan Tugas</label>
+                        <input type="text" id="ct-catatan" class="form-control" placeholder="Contoh: Kelompok 2 · Dikumpulkan format PDF">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-polka">
+                    + Catat Tugas ke Ruang Kelas ♡
+                </button>
+            </form>
+
+            <h3 style="font-size: 15px; margin-top: 18px; margin-bottom: 8px;">⏳ Tugas Belum Dikumpulkan</h3>
+            <div id="tugas-aktif-list"></div>
+
+            <h3 style="font-size: 15px; margin-top: 22px; margin-bottom: 8px;">✅ Arsip Tugas Sudah Dikumpulkan</h3>
+            <div id="tugas-selesai-list"></div>
+        </section>
+
+        <!-- BAGIAN 2: MATERI PERKULIAHAN -->
+        <section class="course-section" id="materi">
+            <div style="margin-bottom:14px;">
+                <h2 style="margin-bottom:4px;">📚 Materi Perkuliahan</h2>
+                <p class="section-description" style="margin-bottom:0;">Arsip materi PDF, PPT, dan referensi untuk mata kuliah ini.</p>
+            </div>
+
+            <form id="course-materi-form" class="submit-box">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cm-judul">Judul Materi</label>
+                        <input type="text" id="cm-judul" class="form-control" placeholder="Contoh: Modul Pertemuan 4 - Normalisasi" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cm-file">Upload File Materi (PDF / PPT / DOCX)</label>
+                        <input type="file" id="cm-file" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cm-link">Atau Tautan Materi (Opsional)</label>
+                        <input type="url" id="cm-link" class="form-control" placeholder="https://drive.google.com/...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cm-catatan">Catatan Singkat (Opsional)</label>
+                        <input type="text" id="cm-catatan" class="form-control" placeholder="Contoh: Bahan UTS pertemuan 1-7">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-polka">
+                    + Simpan Materi ♡
+                </button>
+            </form>
+
+            <div id="materi-list"></div>
+        </section>
+
+        <!-- BAGIAN 3: PROJECT SYSTEM MATA KULIAH INI -->
+        <section class="course-section" id="course-projects">
+            <div style="margin-bottom:14px;">
+                <h2 style="margin-bottom:4px;">💻 Project System Mata Kuliah Ini</h2>
+                <p class="section-description" style="margin-bottom:0;">
+                    Daftar project sistem dan karya aplikasi yang terhubung dengan mata kuliah ini.
+                </p>
+            </div>
+            <div id="course-project-list"></div>
+        </section>
+
+        <!-- BAGIAN 4: CATATAN PRIBADI -->
+        <section class="course-section" id="catatan">
+            <h2>✍️ Catatan Pribadi</h2>
+            <p class="section-description">Catatan khusus mata kuliah ini otomatis tersimpan.</p>
+            <textarea class="note-area" id="course-note" placeholder="Tulis rangkuman atau catatan kuliahmu di sini..."></textarea>
+            <button class="save-note" id="save-note">Simpan Catatan ♡</button>
+            <p class="save-status" id="save-status" aria-live="polite"></p>
+        </section>
+
+        <footer style="text-align:center; background:none; border:none; color:#6e6369; font-size:13px; padding:10px 0;">
+            Made with ♡ · Academic Space by Nasswa
+        </footer>
+    </main>
+
+    <input type="file" id="hidden-task-uploader" style="display:none;">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

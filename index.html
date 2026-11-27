@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Academic Space | Nasswa Ovita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / PERSONAL INTRO (GIRLY POLKA - TETAP UTUH) -->
+    <header class="profile-header">
+        <div class="profile-intro">
+            <span class="profile-label">♡ WELCOME TO MY LITTLE SPACE</span>
+            <p class="hello-text">Hello, everyone! I'm</p>
+            <h1>Nasswa <span>Ovita.</span></h1>
+            <p class="profile-description">
+                A student who loves learning, growing,
+                and exploring new things through technology.
+            </p>
+            <div class="profile-tags">
+                <span>🎓 Informatics Engineering</span>
+                <span>💻 Semester 5</span>
+                <span>🎀 Girly Polka Edition</span>
+            </div>
+            <a href="#mata-kuliah" class="profile-button">
+                Explore My Folders <span>→</span>
+            </a>
+            <p class="profile-signature">little steps, lovely progress ♡</p>
+        </div>
+
+        <div class="profile-photo-area">
+            <div class="photo-blob"></div>
+            <div class="photo-frame">
+                <img src="nasswa.jpeg" alt="Foto Nasswa Ovita" class="profile-photo">
+            </div>
+            <div class="photo-note note-top">✿ just be yourself</div>
+            <div class="photo-note note-bottom">♡ keep blooming</div>
+            <span class="photo-sparkle sparkle-one">✦</span>
+            <span class="photo-sparkle sparkle-two">✧</span>
+        </div>
+    </header>
+
+    <!-- FLOATING SIDEBAR NAVIGASI -->
+    <nav class="main-nav">
+        <a href="#beranda" class="nav-link active">⌂ Beranda</a>
+        <a href="#mata-kuliah" class="nav-link">📁 Mata Kuliah</a>
+        <a href="#quick-upload" class="nav-link">+ Catat Tugas</a>
+        <a href="#submit-tugas" class="nav-link">📎 Kumpulkan</a>
+        <a href="#materi" class="nav-link">♡ Materi</a>
+        <a href="#project" class="nav-link">✿ Project</a>
+    </nav>
+
+    <main>
+        <!-- NOTIFIKASI DEADLINE OTOMATIS -->
+        <div id="deadline-notify-box"></div>
+
+        <!-- BERANDA -->
+        <section id="beranda" class="hero-card">
+            <div class="hero-content">
+                <span class="small-label">HELLO, STUDENT! ♡</span>
+                <h2>Selamat Datang di <em>Ruang Belajarku</em></h2>
+                <p>
+                    Catat daftar tugas kuliah terlebih dahulu, kumpulkan file saat tugas selesai dikerjakan,
+                    dan lihat seluruh arsip tugas, materi, serta project tersusun rapi di dalam Ruang Kelas.
+                </p>
+                <a href="#quick-upload" class="main-button">
+                    + Catat Tugas / Materi Baru <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-decoration" aria-hidden="true">
+                <div class="decor-circle"><span>୨୧</span></div>
+                <span class="floating-star star-one">✦</span>
+                <span class="floating-star star-two">✧</span>
+                <span class="floating-heart">♡</span>
+            </div>
+        </section>
+
+        <!-- RINGKASAN -->
+        <div class="section-heading">
+            <div>
+                <span class="small-label">YOUR LEARNING SPACE</span>
+                <h2>My <em>Dashboard</em></h2>
+            </div>
+            <span class="heading-decoration">୨୧</span>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="#tugas" class="dashboard-card lavender-card">
+                <span class="card-icon">📝</span>
+                <span class="card-number">01</span>
+                <h3>Tugas Aktif</h3>
+                <p>Daftar tugas yang belum dikumpulkan, dikelompokkan per mata kuliah.</p>
+                <span class="card-link">Lihat tugas aktif →</span>
+            </a>
+
+            <a href="#materi" class="dashboard-card pink-card">
+                <span class="card-icon">📚</span>
+                <span class="card-number">02</span>
+                <h3>Folder Materi</h3>
+                <p>Arsip materi PDF, PPT, dan referensi tersusun per mata kuliah.</p>
+                <span class="card-link">Buka folder materi →</span>
+            </a>
+
+            <a href="#project" class="dashboard-card cream-card">
+                <span class="card-icon">💻</span>
+                <span class="card-number">03</span>
+                <h3>Project System</h3>
+                <p>Dokumentasi project sistem &amp; karya kuliah yang tersambung ke Ruang Kelas.</p>
+                <span class="card-link">Lihat project →</span>
+            </a>
+        </div>
+
+        <!-- DAFTAR MATA KULIAH + TAMBAH MATKUL -->
+        <section id="mata-kuliah" class="content-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <span class="small-label">MY COURSES FOLDER</span>
+                    <h2 style="margin-bottom:6px;">🌷 Ruang <em>Mata Kuliahku</em></h2>
+                    <p style="margin-bottom:0;">
+                        Klik mata kuliah untuk masuk ke <strong>Ruang Kelas</strong> berisi arsip tugas terkumpul, materi, project, dan catatanmu.
+                    </p>
+                </div>
+                <button type="button" id="toggle-matkul-form" class="main-button" style="padding:10px 18px; font-size:13px;">
+                    + Tambah Mata Kuliah ♡
+                </button>
+            </div>
+
+            <!-- FORM TAMBAH MATA KULIAH -->
+            <form id="add-matkul-form" class="submit-box" style="display:none; margin-top: 18px; margin-bottom: 10px;">
+                <h3 style="margin-bottom: 12px; font-size: 16px;">✨ Tambah Mata Kuliah Baru</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mk-nama">Nama Mata Kuliah</label>
+                        <input type="text" id="mk-nama" class="form-control" placeholder="Contoh: Pemrograman Web Lanjut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mk-hari">Hari Kuliah</label>
+                        <input type="text" id="mk-hari" class="form-control" placeholder="Contoh: Kamis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mk-waktu">Jam Kuliah</label>
+                        <input type="text" id="mk-waktu" class="form-control" placeholder="Contoh: 08.00–10.30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mk-ruang">Ruangan</label>
+                        <input type="text" id="mk-ruang" class="form-control" placeholder="Contoh: D 406" required>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="submit" class="btn-submit-polka">Simpan Mata Kuliah ♡</button>
+                    <button type="button" id="cancel-matkul-form" class="btn-mini" style="padding:10px 16px;">Batal</button>
+                </div>
+            </form>
+
+            <!-- GRID KARTU MATA KULIAH DINAMIS -->
+            <div id="index-matkul-grid" class="dashboard-grid" style="margin-top: 22px; margin-bottom: 0;"></div>
+        </section>
+
+        <!-- TAHAP 1: CATAT TUGAS / SIMPAN MATERI -->
+        <section id="quick-upload" class="content-card">
+            <span class="small-label">TAHAP 1 · CATAT DAFTAR TUGAS</span>
+            <h2>🎀 Catat <em>Tugas Baru</em> atau Simpan <em>Materi</em></h2>
+            <p>
+                Input dulu mata kuliah yang ada tugasnya, nama tugas, dan tanggal deadlinenya di sini.
+                Setelah dicatat, tugas akan muncul di daftar <strong>Tugas Aktif</strong> di bawah.
+            </p>
+
+            <form id="quick-submit-form" class="submit-box" style="margin-top: 18px; margin-bottom: 0;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="quick-kategori">Jenis Input</label>
+                        <select id="quick-kategori" class="form-control" required>
+                            <option value="tugas">📝 Catat Tugas Kuliah (Belum Selesai)</option>
+                            <option value="materi">📚 Simpan Materi Perkuliahan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-matkul">Pilih Mata Kuliah</label>
+                        <select id="quick-matkul" class="form-control" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-judul">Nama Tugas / Judul Materi</label>
+                        <input type="text" id="quick-judul" class="form-control" placeholder="Contoh: Laporan Praktikum 2 / Modul Pertemuan 3" required>
+                    </div>
+
+                    <div class="form-group" id="deadline-group">
+                        <label for="quick-deadline">Deadline Tugas</label>
+                        <input type="date" id="quick-deadline" class="form-control">
+                    </div>
+
+                    <div class="form-group" id="file-group" style="display:none;">
+                        <label for="quick-file">Upload File Materi (PDF / PPT / DOCX)</label>
+                        <input type="file" id="quick-file" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quick-link">Tautan Soal / Referensi (Opsional)</label>
+                        <input type="url" id="quick-link" class="form-control" placeholder="https://drive.google.com/...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="quick-catatan">Keterangan / Ketentuan (Opsional)</label>
+                        <input type="text" id="quick-catatan" class="form-control" placeholder="Contoh: Kelompok 2 · Format PDF maksimal 10 halaman">
+                    </div>
+                </div>
+
+                <button type="submit" id="quick-submit-btn" class="btn-submit-polka">
+                    + Catat ke Daftar Tugas ♡
+                </button>
+            </form>
+        </section>
+
+        <!-- TAHAP 2: FORM PENGUMPULAN TUGAS (UPLOAD FILE) -->
+        <section id="submit-tugas" class="content-card">
+            <span class="small-label">TAHAP 2 · PENGUMPULAN TUGAS</span>
+            <h2>📎 Pengumpulan <em>Tugas</em> (Upload File)</h2>
+            <p>
+                Pilih tugas yang sudah kamu catat sebelumnya, lalu unggah file tugasnya di sini.
+                Setelah berhasil diunggah, tugas akan <strong>otomatis tercentang selesai ✓</strong> dan masuk rapi ke <strong>Ruang Kelas</strong> mata kuliahnya.
+            </p>
+
+            <form id="task-collection-form" class="submit-box" style="margin-top: 18px; margin-bottom: 0;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="collect-task-select">Pilih Tugas yang Akan Dikumpulkan</label>
+                        <select id="collect-task-select" class="form-control" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="collect-task-file">Upload File Tugas (PDF / DOCX / PPTX / ZIP)</label>
+                        <input type="file" id="collect-task-file" class="form-control" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="collect-task-note">Catatan Pengumpulan (Opsional)</label>
+                        <input type="text" id="collect-task-note" class="form-control" placeholder="Contoh: Sudah dikumpulkan ke LMS / Revisi final">
+                    </div>
+                </div>
+
+                <button type="submit" id="collect-submit-btn" class="btn-submit-polka">
+                    ✓ Kumpulkan &amp; Tandai Selesai ♡
+                </button>
+            </form>
+        </section>
+
+        <!-- DAFTAR TUGAS AKTIF (HANYA MATA KULIAH YANG ADA TUGAS BELUM SELESAI) -->
+        <section id="tugas" class="content-card">
+            <span class="small-label">ACTIVE TO-DO LIST</span>
+            <h2>📝 Daftar <em>Tugas Aktif</em> (Per Mata Kuliah)</h2>
+            <p>
+                Hanya menampilkan mata kuliah yang sedang memiliki tugas aktif. Tugas yang sudah dikumpulkan otomatis berpindah rapi ke arsip <strong>Ruang Kelas</strong>.
+            </p>
+
+            <div id="index-tugas-folders"></div>
+        </section>
+
+        <!-- FOLDER MATERI PERKULIAHAN -->
+        <section id="materi" class="content-card">
+            <span class="small-label">LEARN SOMETHING NEW</span>
+            <h2>📚 Folder <em>Materi Perkuliahan</em></h2>
+            <p>
+                Kumpulan materi dan referensi yang sudah kamu simpan, dikelompokkan berdasarkan mata kuliah.
+            </p>
+
+            <div id="index-materi-folders"></div>
+        </section>
+
+        <!-- PROJECT SYSTEM (SAMA SEPERTI TUGAS + MASUK KE RUANG KELAS) -->
+        <section id="project" class="content-card project-card">
+            <span class="small-label">LET'S CREATE SOMETHING</span>
+            <h2>💻 Project <em>System</em></h2>
+            <p>
+                Catat dan unggah berkas project kuliahmu di sini. Setiap project otomatis tampil di bawah ini sekaligus masuk ke <strong>Ruang Kelas</strong> mata kuliah terkait.
+            </p>
+
+            <form id="project-submit-form" class="submit-box" style="margin-top: 18px;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="proj-matkul">Mata Kuliah Terkait</label>
+                        <select id="proj-matkul" class="form-control" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-judul">Nama Project / Sistem</label>
+                        <input type="text" id="proj-judul" class="form-control" placeholder="Contoh: StockMate POS / My Academic Space" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-status">Status Pengerjaan</label>
+                        <select id="proj-status" class="form-control">
+                            <option value="In Progress">🚧 Sedang Dikembangkan</option>
+                            <option value="Completed">✓ Selesai / Sudah Dikumpulkan</option>
+                            <option value="Planning">📝 Perancangan / Proposal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-tech">Teknologi / Tools</label>
+                        <input type="text" id="proj-tech" class="form-control" placeholder="Contoh: HTML5, CSS3, JavaScript, Supabase">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-file">Upload Berkas / Laporan Project (Opsional)</label>
+                        <input type="file" id="proj-file" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-link">Link GitHub / Demo / Figma (Opsional)</label>
+                        <input type="url" id="proj-link" class="form-control" placeholder="https://github.com/nasswaovita/...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="proj-deskripsi">Deskripsi &amp; Fitur Utama Project</label>
+                        <input type="text" id="proj-deskripsi" class="form-control" placeholder="Jelaskan singkat tujuan atau sistem yang dibuat..." required>
+                    </div>
+                </div>
+
+                <button type="submit" id="proj-submit-btn" class="btn-submit-polka">
+                    + Simpan Project System ♡
+                </button>
+            </form>
+
+            <!-- DAFTAR PROJECT YANG SUDAH DIBUAT -->
+            <div style="margin-top: 22px;">
+                <h3 style="font-size: 16px; margin-bottom: 6px;">✨ Daftar Project System yang Sudah Dibuat</h3>
+                <div id="index-project-list"></div>
+            </div>
+        </section>
+
+        <!-- PENUTUP -->
+        <div class="closing-note">
+            <span>୨୧</span>
+            <p>Small progress is still progress.</p>
+            <span class="closing-subtitle">Keep learning, keep growing. 🌷</span>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made with ♡ for my academic journey</p>
+        <p class="footer-small">My Academic Space · Semester 5 · Girly Polka Edition · 2026</p>
+    </footer>
+
+    <input type="file" id="hidden-task-uploader" style="display:none;">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
