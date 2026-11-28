@@ -1,7 +1,7 @@
 // ==========================================
 // 1. KONEKSI SUPABASE & PENYIMPANAN HYBRID
 // ==========================================
-const SUPABASE_URL = 'https://cjnneqbktzddanjwsgujq.supabase.co';
+const SUPABASE_URL = 'https://nasswaspace.vercel.app/sb';
 const SUPABASE_KEY = 'sb_publishable_TN4buuITwZugC8qF4pNpXg_EzYunvPw';
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
